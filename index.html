@@ -90,13 +90,22 @@ address b{color:var(--fg)}
 <a class="insta" id="insta" target="_blank" rel="noopener" aria-label="Instagram da loja"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
 </div></footer>
 
+</div></footer>
+
+<script>
+// ===== DADOS DA LOJA =====
+const WHATSAPP="5516992044584";
+const INSTAGRAM="https://www.instagram.com/"; // coloque o perfil da loja
+
+// ===== MÁQUINAS =====
+// Cada bloco é uma máquina. foto e video: caminho do arquivo, ou "" se não tiver.
 const M=[
-{id:"coladeira", foto:"coladeira.jpeg", video:"",
+{id:"coladeira", foto:"Coladeira.jpeg", video:"",
  nome:"Coladeira de Borda IC1000 Inmes",
  categorias:["Oficina","Marcenaria"],
  descricao:"Cola bordas de móveis.",
  especificacoes:{"Motor":"Monofásico","Tensão":"127/220 V"}},
-{id:"policorte", foto:"", video:"",
+{id:"policorte", foto:"Poli Corte.jpeg", video:"",
  nome:"Policorte DeWalt",
  categorias:["Oficina","Serralheria"],
  descricao:"Para cortar estruturas metálicas.",
@@ -122,21 +131,6 @@ const M=[
  descricao:"Corta mato e capim em terrenos grandes.",
  especificacoes:{"Cilindrada":"43 cc","Combustível":"Mistura 2 tempos"}}
 ];
-
-const FOTOS={
-      Coladeira:"coladeira.jpeg",
-};
-
-<script>
-
-    
-// ===== DADOS DA LOJA =====
-const WHATSAPP="5516992044584";
-const INSTAGRAM="https://www.instagram.com/"; // coloque o perfil da loja
-
-// ===== MÁQUINAS =====
-// Cada bloco é uma máquina. foto e video: caminho do arquivo, ou "" se não tiver.
-
 
 // ===== FUNCIONAMENTO (não precisa alterar) =====
 const $=id=>document.getElementById(id);
@@ -187,5 +181,7 @@ addEventListener("hashchange",rota);
 mostra();
 rota();
 </script>
+</body>
+</html>
 </body>
 </html>
