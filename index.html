@@ -7,60 +7,113 @@
 <meta name="description" content="Serras Branquinho: máquinas para marcenaria, serralheria, obra e campo. Rua Francisco Tarsia, 366.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{--bg:#eef0f1;--card:#fff;--fg:#181d21;--mute:#59636b;--line:#d3d8dc;--accent:#f5b301;--dark:#1d252b;--art:#e3e7e9}
-@media (prefers-color-scheme:dark){:root{--bg:#12171a;--card:#1b2227;--fg:#eceff1;--mute:#9aa6ae;--line:#2e383f;--dark:#0b0f11;--art:#242d33;color-scheme:dark}}
+:root{--bg:#e9ebec;--card:#fff;--fg:#15191c;--mute:#566068;--line:#d5dade;--accent:#ffc20e;--dark:#171c20;--art:#dde1e4}
+@media (prefers-color-scheme:dark){:root{--bg:#101416;--card:#1a2024;--fg:#f1f3f4;--mute:#a3adb4;--line:#2c353b;--dark:#090c0e;--art:#252d32;color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Barlow,system-ui,sans-serif}
-.wrap{max-width:1040px;margin:auto;padding-left:16px;padding-right:16px}
-header{background:var(--dark);color:#fff;border-bottom:6px solid var(--accent)}
-header .wrap{padding-block:16px 20px}
-h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;margin:0;line-height:1.1}
+.wrap{max-width:1080px;margin:auto;padding-left:16px;padding-right:16px}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;margin:0;line-height:1.05}
 h1{text-transform:uppercase}
-h3{font-size:1.45rem}
-input{width:100%;max-width:520px;padding:12px 14px;font:inherit;border:2px solid transparent;border-radius:6px;background:#fff;color:#181d21}
-button{font:inherit;cursor:pointer;border-radius:6px}
+button{font:inherit;cursor:pointer;border-radius:4px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.barra{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.barra h1{flex:1;min-width:0;font-size:1.7rem}
-.icone{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;background:transparent;color:#fff}
-.icone svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.zap{background:#1f8f4e;border-radius:50%}
-#gaveta{position:fixed;inset:0 auto 0 0;margin:0;width:min(290px,85%);height:100%;max-height:100%;border:0;padding:20px 16px;overflow-y:auto;background:var(--card);color:var(--fg)}
-#gaveta::backdrop{background:#000a}
-#filtros{display:flex;flex-direction:column;gap:4px;margin-top:14px}
-#filtros button{text-align:left;padding:11px 12px;border:0;background:transparent;color:var(--fg)}
-#filtros button[aria-pressed="true"]{background:var(--accent);color:#181d21;font-weight:600}
-#conta{color:var(--mute);margin:18px 0 14px}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding-bottom:32px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
-.art{background:var(--art);display:grid;place-items:center;height:220px;overflow:hidden}
+
+/* topo com faixa de oficina */
+header{background:var(--dark);color:#fff;position:relative;padding-bottom:12px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(135deg,var(--accent) 0 16px,#111 16px 32px)}
+header .wrap{padding-block:22px 26px}
+.barra{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.barra h1{flex:1;min-width:0;font-size:clamp(1.8rem,7vw,3.2rem)}
+.icone{display:grid;place-items:center;width:46px;height:46px;flex:none;border:0;background:#ffffff14;color:#fff;border-radius:50%}
+.icone svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.zap{background:#1f8f4e}
+input{width:100%;max-width:560px;padding:14px 20px;font:inherit;border:2px solid transparent;border-radius:40px;background:#fff;color:#15191c}
+input:focus{border-color:var(--accent)}
+
+/* menu */
+#gaveta{position:fixed;inset:0 auto 0 0;margin:0;width:min(300px,85%);height:100%;max-height:100%;border:0;padding:24px 18px;overflow-y:auto;background:var(--card);color:var(--fg)}
+#gaveta::backdrop{background:#000b}
+#filtros{display:flex;flex-direction:column;gap:6px;margin-top:18px}
+#filtros button{text-align:left;padding:12px 14px;border:0;background:transparent;color:var(--fg)}
+#filtros button:hover{background:var(--art)}
+#filtros button[aria-pressed="true"]{background:var(--accent);color:#15191c;font-weight:600}
+
+/* cartões */
+#conta{color:var(--mute);margin:24px 0 16px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:22px;padding-bottom:48px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 1px 0 var(--line),0 10px 24px -16px #000a;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--accent),0 18px 30px -18px #000c}
+.art{background:var(--art);display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden}
 .art img,.dart img{width:100%;height:100%;object-fit:cover;object-position:center}
-.art svg,.dart svg{width:96px;height:96px;fill:none;stroke:var(--fg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.info{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.info small{color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
-.info p{margin:0;flex:1}
-.mais{padding:9px;border:0;background:var(--fg);color:var(--bg);font-weight:600}
-#pagina{max-width:720px;margin:auto;padding-block:16px 32px}
-#pagina h2{font-size:2.2rem;margin-top:16px}
-#pagina h3{margin:24px 0 8px}
-.volta{position:sticky;top:8px;z-index:5;padding:8px 14px;margin-bottom:14px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
-.dart{background:var(--art);display:grid;place-items:center;min-height:220px;border-radius:8px;overflow:hidden}
-.dart img{height:auto;max-height:420px;object-fit:contain}
-.video{display:grid;place-items:center;min-height:200px;padding:16px;border:2px dashed var(--line);border-radius:8px;text-align:center;color:var(--mute)}
-video{width:100%;border-radius:8px}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
-dt{color:var(--mute)}
-dd{margin:0;font-weight:600}
-.pede{display:block;text-align:center;margin-top:24px;padding:9px;border-radius:6px;background:#1f8f4e;color:#fff;font-weight:600;text-decoration:none}
-footer{border-top:1px solid var(--line);color:var(--mute)}
-footer .wrap{padding-block:24px}
-footer h2{color:var(--fg);margin-bottom:12px}
-address{font-style:normal;display:flex;flex-wrap:wrap;gap:8px 40px}
+.art svg,.dart svg{width:96px;height:96px;fill:none;stroke:var(--mute);stroke-width:1.5}
+.info{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.info small{color:var(--mute);font-size:.9rem}
+.info h3{font-size:1.65rem}
+.info p{margin:0;flex:1;color:var(--mute)}
+.mais{margin-top:8px;padding:12px;border:0;background:var(--accent);color:#15191c;font-weight:600}
+.mais:hover{filter:brightness(1.08)}
+
+/* página da máquina */
+#pagina{max-width:720px;margin:auto;padding-block:16px 48px}
+#pagina h2{font-size:clamp(2.2rem,8vw,3rem);margin-top:22px}
+#pagina h3{font-size:1.5rem;margin:28px 0 10px}
+.volta{position:sticky;top:8px;z-index:5;padding:9px 18px;margin-bottom:14px;border:0;border-radius:40px;background:var(--dark);color:#fff}
+.dart{background:var(--art);display:grid;place-items:center;min-height:220px;border-radius:14px;overflow:hidden}
+.dart img{height:auto;max-height:480px;object-fit:contain}
+video{width:100%;border-radius:14px}
+dl{display:grid;grid-template-columns:auto 1fr;margin:0;background:var(--card);border-radius:14px;padding:6px 18px}
+dt,dd{margin:0;padding:11px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--mute);padding-right:24px}
+dd{font-weight:600}
+.pede{display:block;text-align:center;margin-top:28px;padding:15px;border-radius:40px;background:#1f8f4e;color:#fff;font-weight:600;text-decoration:none}
+
+/* rodapé */
+footer{background:var(--dark);color:#a3adb4;border-top:4px solid var(--accent)}
+footer .wrap{padding-block:32px}
+footer h2{color:#fff;font-size:2rem;margin-bottom:14px}
+address{font-style:normal;display:flex;flex-wrap:wrap;gap:12px 48px}
 address p{margin:0}
-address b{color:var(--fg)}
-.insta{display:grid;place-items:center;width:44px;height:44px;margin:16px 0 0 auto;border-radius:50%;background:#c13584;color:#fff}
+address b{color:#fff}
+.insta{display:grid;place-items:center;width:46px;height:46px;margin:20px 0 0 auto;border-radius:50%;background:#c13584;color:#fff}
 .insta svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+@media (prefers-reduced-motion:no-preference){
+/* faixa amarela e preta em movimento */
+header{overflow:hidden}
+header::after{left:-46px;animation:faixa 1.5s linear infinite}
+@keyframes faixa{to{transform:translateX(45.25px)}}
+
+/* título e busca entrando */
+.barra h1{animation:lado .6s ease-out backwards}
+#busca{animation:sobe .6s .15s ease-out backwards}
+
+/* cartões aparecendo um por um */
+.card{animation:sobe .5s ease-out backwards}
+.card:nth-child(2){animation-delay:.08s}
+.card:nth-child(3){animation-delay:.16s}
+.card:nth-child(4){animation-delay:.24s}
+.card:nth-child(5){animation-delay:.32s}
+.card:nth-child(n+6){animation-delay:.4s}
+
+/* zoom na foto ao passar o mouse */
+.art img{transition:transform .5s}
+.card:hover .art img{transform:scale(1.08)}
+
+/* botões */
+.mais,.pede,.icone,.insta{transition:transform .2s,filter .2s}
+.mais:active,.pede:active,.icone:active,.insta:active{transform:scale(.95)}
+
+/* WhatsApp pulsando */
+.zap{animation:pulsa 2s infinite}
+@keyframes pulsa{0%{box-shadow:0 0 0 0 #25d366aa}70%,100%{box-shadow:0 0 0 14px #25d36600}}
+
+/* menu e página da máquina */
+#gaveta[open]{animation:lado .3s ease-out}
+.dart,#pagina h2,#pagina p,#pagina dl,.pede{animation:sobe .5s ease-out backwards}
+
+@keyframes sobe{from{opacity:0;transform:translateY(24px)}}
+@keyframes lado{from{opacity:0;transform:translateX(-30px)}}
+}
 </style>
 </head>
 <body>
